@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=1920x1080, initial-scale=1.0">
+	<title>Document</title>
+	
+	<!--TAILWIND-->
+	<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+	
+    <!--font-->
+	<link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@100..900&family=DynaPuff:wght@400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+
+	<!--lottie-->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.13.0/lottie.min.js" integrity="sha512-uOtp2vx2X/5+tLBEf5UoQyqwAkFZJBM5XwGa7BfXDnWR+wdpRvlSVzaIVcRe3tGNsStu6UMDCeXKEnr4IBT8gA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+	
+	<!-- gsap -->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+	<script src="https://assets.incode.it/gsap-business/minified/SplitText.min.js"></script>
+	
+	<!--CSS-->	
+	<style>
+		#section1 .title {
+			font-size: 5vw;
+			color: #ff8c00;
+			font-family: "Inter", sans-serif;
+		}
+		
+		#section2 .title2 {
+			font-size: 25VW;
+			color: #ff8c00;
+		}
+		
+		
+		#section3 .title3 {
+			font-size: 15VW;
+			color: #ff8c00;
+		}
+
+		#section4 .title4 {
+			font-size: 15VW;
+			color: #ff8c00;
+		}
+		
+		/* dudududu */
+		#dudududu {
+			font-style: bold;
+			color: #ffffff;
+			background: #ff6200;
+		}
+		
+		/* max */
+		#max{
+			font-style: italic;
+			color: #180a82;
+			background: #ff6200;
+		}
+		
+		/* verstappen */
+		#verstappen{
+			font-style: italic;
+			color: #ff5805;
+			background: #180a82;
+			font-family: "Inter", sans-serif;
+		}
+
+		#hero {
+    		background-color: #8029FF;
+  	  	}
+	</style>
+</head>
+<body class="background-color">
+	<section section id="hero" class="h-screen flex items-center justify-center border-solid border-2 border-black">
+      <div id="lottie-animation" class="h-screen"></div>
+      <script>
+        var animation = lottie.loadAnimation({
+          container: document.getElementById('lottie-animation'), // the dom element that will contain the animation
+          renderer: 'svg',
+          path: './animation1.json', // the path to the animation json
+          loop: true,
+          autoplay: true,
+        });
+      </script>
+    </section>
+
+	<section id="section1" class="h-screen flex items-center justify-center background-solid">
+		<div class="title font-bold text-center leading-snug ">
+			<div id="dudududu" class="bg-200 p-5 rounded-lg">du du du du</div>
+		</div>
+	</section>
+	
+	<section id="section2" class="h-screen flex items-center justify-center">
+		<div class="title2 font-bold text-center leading-snug">
+			<div id="max" class="bg-yellow-200 p-5 rounded-lg">MAX</div>
+		</div>
+	</section>
+	
+	<section id="section3" class="h-screen flex items-center justify-center">
+		<div class="title3 font-bold text-center leading-snug">
+			<div id="verstappen" class="bg-yellow-200 p- rounded-lg">VERSTAPPEN</div>
+		</div>
+	</section>
+	
+	<script>
+		gsap.registerPlugin(SplitText);
+		
+		const split4 = new SplitText("#section4 .title4", {type:"words"});
+		gsap.from(split4.words, { 
+			x: 200, 
+			opacity: 0, 
+			duration: 0.5, 
+			stagger: 0.05,
+			ease: "back.out",
+				scrollTrigger: {
+					trigger: "section4",
+					scrub: true,
+					markers: false,
+					pin: true,
+				}
+		});
+
+
+		const split1 = new SplitText("#section1 .title", {type:"lines,words,chars"});
+		gsap.from(split1.lines, { 
+			x: 200, 
+			opacity: 0, 
+			duration: 0.5, 
+			stagger: 0.05,
+			ease: "back.out",
+				scrollTrigger: {
+					trigger: "#section1",
+					scrub: true,
+					markers: false,
+					pin: true,
+				}
+		});
+		
+		const split2 = new SplitText("#section2 .title2", {type:"lines,words,chars"});	
+		gsap.from(split2.lines, { 
+			x: 200, 
+			opacity: 0, 
+			duration: 0.5, 
+			stagger: 0.05,
+			ease: "back.out",
+				scrollTrigger: {
+					trigger: "#section2",
+					scrub: true,
+					markers: false,
+					pin: true,
+				}
+		});
+		
+		const split3 = new SplitText("#section3 .title3", {type:"lines,words,chars"});	
+		gsap.from(split3.lines, { 
+			x: 200, 
+			opacity: 0, 
+			duration: 0.5, 
+			stagger: 0.05,
+			ease: "back.in",
+				scrollTrigger: {
+					trigger: "#section3",
+					scrub: true,
+					markers: false,
+					pin: true,
+				}
+		});	
+		alert("du du du du Max Verstappen!");
+	</script> 
+</body>
+</html>

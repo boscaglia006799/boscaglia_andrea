@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=1920x1080, initial-scale=1.0">
+	<title>Document</title>
+	
+	<!--TAILWIND-->
+	<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+	
+
+	<!--font-->
+	<!-- <link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> -->
+	<link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@100..900&family=DynaPuff:wght@400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+
+
+	<!--lottie-->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.13.0/lottie.min.js" integrity="sha512-uOtp2vx2X/5+tLBEf5UoQyqwAkFZJBM5XwGa7BfXDnWR+wdpRvlSVzaIVcRe3tGNsStu6UMDCeXKEnr4IBT8gA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+	
+	<!-- gsap -->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+	<script src="https://assets.incode.it/gsap-business/minified/SplitText.min.js"></script>
+	
+	<!--CSS-->	
+	<style>
+		#section1 .title {
+			font-size: 5vw;
+			color: #ff8c00;
+			font-family: "Inter", sans-serif;
+		}
+		
+		#section2 .title2 {
+			font-size: 25VW;
+			color: #ff8c00;
+		}
+		
+		
+		#section3 .title3 {
+			font-size: 15VW;
+			color: #ff8c00;
+		}
+
+
+
+
+
+		
+
+		
+		/* dudududu */
+		#dudududu {
+			font-style: bold;
+			color: #ffffff;
+			background: #ff6200;
+		}
+		
+		/* max */
+		#max{
+			font-style: italic;
+			color: #180a82;
+			background: #ff6200;
+		}
+		
+		/* verstappen */
+		#verstappen{
+			font-style: italic;
+			color: #ff5805;
+			background: #180a82;
+			font-family: "Inter", sans-serif;
+		}
+
+		#hero {
+    		background-color: #f46e00;
+  	  	}
+
+
+		.s__title__line {
+		--x: 2vw;
+		--num: calc(attr(data-num type(<number>)));
+		--delay: calc(var(--num) * 0.1s);
+		--speed: 1;
+		--speedmod: 0.6;
+		// outline: 1px dashed #222;
+		position: relative;
+		display: block;
+		width: -moz-fit-content;
+		width: fit-content;
+		transform: rotate(-2deg) translate3d(var(--x), 0, 0);
+		transition: transform calc(var(--speed) * 1s) cubic-bezier(1, 0, 0, 1)
+			calc(var(--delay) + 0.1s);
+		strong {
+			color: oklch(0.7 0.17 calc(var(--num) * 60));
+		}
+
+		&:before,
+		&:after {
+			background: linear-gradient(20deg, #00f8f1, #ffbd1e 43%, #fe848f 94%);
+			position: absolute;
+			inset: 0.1em -0.15em 0.015em -0.5em;
+			display: block;
+			transform: translateZ(0) scaleX(1);
+			transform-origin: 100% 50%;
+			will-change: transform;
+			transition: transform calc(var(--speedmod) * 1s) cubic-bezier(1, 0, 0, 1)
+			var(--delay);
+			content: "";
+		}
+		&:before {
+			top: calc(0.2em + 1px);
+			right: calc(-0.15em + 1px);
+			bottom: calc(0.015em + 1px);
+			left: calc(-0.15em + 1px);
+			// background: linear-gradient(20deg, #00f8f1, #ffbd1e 43%, #fe848f 94%);
+			background: linear-gradient(
+			20deg,
+			oklch(0.91 0.17 194),
+			oklch(0.84 0.16 75) 43%,
+			oklch(0.77 0.15 16) 94%
+			);
+
+			transition-duration: calc(var(--speed) * 1s);
+		}
+		&:after {
+			background: oklch(100% 0.00011 271.152 / 0); //#eee;
+		}
+		}
+		.s__title {
+		font-size: var(--font-size-8);
+		font-variation-settings: "wght" var(--fontweight);
+		position: relative;
+		z-index: 2;
+		margin: 10vh 0 0;
+		color: var(--color-white);
+		white-space: nowrap;
+		// display: flex;
+		// flex-direction: column;
+		// gap: 2vh;
+		will-change: auto;
+		transition: var(--fontweight) 1s;
+
+		&:hover,
+		&.is-revealed {
+			fontweight: 700;
+			font-variation-settings: "wght" 700;
+			.s__title__line:before {
+			transform: translate3d(0.1em, 0, 0) scaleX(0);
+			}
+			.s__title__line:after {
+			transform: translate3d(0.1em, 0, 0) scaleX(0);
+			}
+		}
+		}
+
+	
+		:root {
+		/* Typescale: 1.25 */
+		--font-size-1: clamp(0.512rem, 0.512rem + 0.06vw, 0.64rem);
+		--font-size-2: clamp(0.64rem, 0.64rem + 0.08vw, 0.8rem);
+		--font-size-3: clamp(0.8rem, 0.8rem + 0.1vw, 1rem);
+		--font-size-4: clamp(1rem, 1rem + 0.13vw, 1.25rem);
+		--font-size-5: clamp(1.25rem, 1.25rem + 0.16vw, 1.563rem);
+		--font-size-6: clamp(1.563rem, 1.563rem + 0.2vw, 1.953rem);
+		--font-size-7: clamp(1.953rem, 1.953rem + 0.24vw, 2.441rem);
+		--font-size-8: clamp(2.441rem, 2.441rem + 0.31vw, 3.052rem);
+		--font-size-9: clamp(3.052rem, 3.052rem + 0.38vw, 3.815rem);
+		--font-size-10: clamp(3.815rem, 3.815rem + 0.48vw, 4.768rem);
+		--font-size-11: clamp(4.768rem, 4.768rem + 0.6vw, 5.96rem);
+		--font-size-display-1: clamp(5.96rem, 5.96rem + 0.75vw, 7.451rem);
+		--font-size-display-2: clamp(7.451rem, 7.451rem + 0.93vw, 9.313rem);
+		--font-size-display-3: clamp(9.313rem, 9.313rem + 1.16vw, 11.642rem);
+		}
+		body {
+		font-family: Gabarito, sans-serif;
+		background: #f8f8f8;
+		}
+
+		.p-4 {
+		padding: 4px;
+		}
+		.p-8 {
+		padding: 8px;
+		}
+		.top-right {
+		position: absolute;
+		top: 1rem;
+		right: 1rem;
+		}
+		.box {
+		border: 2px solid;
+		}
+		.shadow-1 {
+		--shadow1: 4px 4px 0px 0px #0a0a0a;
+		box-shadow: var(--shadow1);
+		}
+
+		
+		.sfondoMax {
+		background-image: url("https://cdn-9.motorsport.com/images/mgl/6D1XbeV0/s800/max-verstappen-red-bull-racing.jpg");
+		width: auto;
+		}
+
+		/* div:hover {
+  		width: 900px;
+		} */
+	</style>
+</head>
+<body class="background-color">
+	
+	<script>
+		document.addEventListener("DOMContentLoaded", function() {
+			console.log("DOM fully loaded and parsed");
+		});
+		
+		// Hide loading screen when page is fully loaded
+		window.addEventListener("load", function() {
+			document.getElementById('loading').classList.add('hidden');
+		});
+
+		
+		setTimeout() => {
+			document.getElementById('loading').classList.add('hidden');
+		}, 3000);
+
+		
+	</script>
+	
+	
+	<section section id="hero" class="sfondoMax h-screen flex items-center justify-center border-solid border-2 border-black">
+      <div id="lottie-animation" class="h-screen"></div>
+      <script>
+        var animation = lottie.loadAnimation({
+          container: document.getElementById('lottie-animation') 
+          renderer: 'svg',
+          path: './animation1.json', 
+          loop: true,
+          autoplay: true,
+        });
+      </script>
+    </section>
+
+	<section id="section1" class="h-screen flex items-center justify-center background-solid">
+		<div class="title font-bold text-center leading-snug ">
+			<div id="dudududu" class="bg-200 p-5 rounded-lg">du du du du</div>
+		</div>
+	</section>
+	
+	<section id="section2" class="h-screen flex items-center justify-center">
+		<div class="title2 font-bold text-center leading-snug">
+			<div id="max" class="bg-yellow-200 p-5 rounded-lg">MAX</div>
+		</div>
+	</section>
+	
+	<section id="section3" class="h-screen flex items-center justify-center">
+		<div class="title3 font-bold text-center leading-snug">
+			<div id="verstappen" class="bg-yellow-200 p- rounded-lg">VERSTAPPEN</div>
+		</div>
+	</section>
+	
+	<script>
+		const split1 = new SplitText("#section1 .title", {type:"lines,words,chars"});
+			gsap.from(split1.lines, { 
+				x: 200, 
+				opacity: 0, 
+				duration: 0.5, 
+				stagger: 0.05,
+				ease: "back.out",
+					scrollTrigger: {
+						trigger: "#section1",
+						scrub: true,
+						markers: false,
+						pin: true,
+					}
+		});
+		
+		const split2 = new SplitText("#section2 .title2", {type:"lines,words,chars"});	
+		gsap.from(split2.lines, { 
+			x: 200, 
+			opacity: 0, 
+			duration: 0.5, 
+			stagger: 0.05,
+			ease: "back.out",
+				scrollTrigger: {
+					trigger: "#section2",
+					scrub: true,
+					markers: false,
+					pin: true,
+				}
+		});
+		
+		const split3 = new SplitText("#section3 .title3", {type:"lines,words,chars"});	
+		gsap.from(split3.lines, { 
+			x: 200, 
+			opacity: 0, 
+			duration: 0.5, 
+			stagger: 0.05,
+			ease: "back.in",
+				scrollTrigger: {
+					trigger: "#section3",
+					scrub: true,
+					markers: false,
+					pin: true,
+				}
+		});	
+	</script> 
+
+
+	<section>
+		<h1 class="s__title js-reveal">
+			<span class="s__title__line " data-num="1">
+				<strong class="">Scemo</strong>
+			</span>
+		</h1>
+	</section>
+
+	<section>
+		<h1 class="s__title js-reveal">
+			<span class="s__title__line " data-num="1">
+				<strong class="">chi</strong>
+			</span>
+		</h1>
+	</section>
+	<section>
+		<h1 class="s__title js-reveal">
+			<span class="s__title__line" data-num="1">
+				<strong class="">legge</strong>
+			</span>
+		</h1>
+	</section>
+
+	<main class="container max-w-6xl mx-auto p-4">
+        <section class="grid grid-cols-4 gap-4 sm:hidden md:flex align-center justify-center">
+            <a href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRz2t6zaimC5qt-Q2VjlwiTK9sNnh82vFTE2IYFdTppe-FsGr9KgYHJh7RR-9LXS6xDZa94yrs_&s=10" class="block p-6 max-w-sm bg-white rounded-lg border border-gray-200 shadow-md hover:bg-gray-100">
+                <h5 class="hoverRed mb-2 text-2xl font-bold tracking-tight text-gray-900">A</h5>
+            </p>
+            <a href="https://i.pinimg.com/736x/67/7c/43/677c4335b4279013e41fed86f50dc532.jpg" class="block p-6 max-w-sm bg-white rounded-lg border border-gray-200 shadow-md hover:bg-gray-100">
+                <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900">B</h5>
+            </a>
+            <a href="https://images.podos.io/t8sza0w6qjvigdkzrlap0hipne7dgfep4al79rydsbuvxlhc.jpeg.jpg?w=1080&h=1080&v=2" class="block p-6 max-w-sm bg-white rounded-lg border border-gray-200 shadow-md hover:bg-gray-100">
+                <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900">C</h5>
+            </a>  
+        </section>
+    </main>
+
+</body>
+</html>
